@@ -1,0 +1,51 @@
+﻿<UserControl x:Class="EnergyAccounting.Views.MainView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" 
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008" 
+             xmlns:local="clr-namespace:EnergyAccounting.Views"
+             mc:Ignorable="d" 
+             d:DesignHeight="450" d:DesignWidth="800">
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Orientation="Horizontal" Margin="0,0,0,10">
+            <Button Content="+ Добавить запись" Command="{Binding AddReadingCommand}" Padding="12,5" Margin="0,0,10,0"/>
+            <Button Content="Редактировать выбранное" Command="{Binding EditReadingCommand}" Padding="12,5" Margin="0,0,10,0"/>
+            <Button Content="Удалить выбранное" Command="{Binding DeleteReadingCommand}" Padding="12,5"/>
+        </StackPanel>
+
+        <DataGrid Grid.Row="1" ItemsSource="{Binding Readings}" SelectedItem="{Binding SelectedReading}"
+                  AutoGenerateColumns="False" IsReadOnly="True">
+            <DataGrid.Columns>
+                <DataGridTextColumn Header="Ресурс" Binding="{Binding Resource}" Width="*"/>
+                <DataGridTextColumn Header="Пред. показание" Binding="{Binding PreviousReading}" Width="*"/>
+                <DataGridTextColumn Header="Тек. показание" Binding="{Binding CurrentReading}" Width="*"/>
+                <DataGridTextColumn Header="Расход" Binding="{Binding Consumption}" Width="*"/>
+                <DataGridTextColumn Header="Тариф" Binding="{Binding Tariff}" Width="*"/>
+                <DataGridTextColumn Header="Сумма" Binding="{Binding Amount, StringFormat={}{0:N2}}" Width="*"/>
+                <DataGridTemplateColumn Header="Действия" Width="Auto">
+                    <DataGridTemplateColumn.CellTemplate>
+                        <DataTemplate>
+                            <StackPanel Orientation="Horizontal">
+                                <Button Content="Изм." Margin="2" Padding="6,2"
+                                        Command="{Binding DataContext.EditReadingCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}"/>
+                                <Button Content="Удал." Margin="2" Padding="6,2"
+                                        Command="{Binding DataContext.DeleteReadingCommand, RelativeSource={RelativeSource AncestorType=UserControl}}"
+                                        CommandParameter="{Binding}"/>
+                            </StackPanel>
+                        </DataTemplate>
+                    </DataGridTemplateColumn.CellTemplate>
+                </DataGridTemplateColumn>
+            </DataGrid.Columns>
+        </DataGrid>
+
+        <TextBlock Grid.Row="2" Text="{Binding TotalAmount, StringFormat=Общий итог по квитанциям: {0:N2} руб.}"
+                   FontSize="18" FontWeight="Bold" Margin="0,15,0,0"/>
+    </Grid>
+</UserControl>

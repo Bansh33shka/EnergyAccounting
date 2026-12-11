@@ -1,0 +1,14 @@
+﻿<Application x:Class="EnergyAccounting.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:EnergyAccounting.ViewModels"
+             xmlns:views="clr-namespace:EnergyAccounting.Views">
+    <Application.Resources>
+        <DataTemplate DataType="{x:Type vm:MainViewModel}">
+            <views:MainView/>
+        </DataTemplate>
+        <DataTemplate DataType="{x:Type vm:ReadingEditViewModel}">
+            <views:ReadingEditView/>
+        </DataTemplate>
+    </Application.Resources>
+</Application>

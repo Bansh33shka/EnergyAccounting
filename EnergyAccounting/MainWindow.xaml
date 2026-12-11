@@ -1,0 +1,16 @@
+﻿<Window x:Class="EnergyAccounting.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Учет энергопотребления и ЖКХ" Height="550" Width="900">
+    <DockPanel>
+        <Border DockPanel.Dock="Top" Background="#F0F0F0" Padding="10" BorderBrush="#CCCCCC" BorderThickness="0,0,0,1">
+            <StackPanel Orientation="Horizontal">
+                <Button Content="← Назад" Command="{Binding GoBackCommand}" IsEnabled="{Binding CanGoBack}" Padding="10,4" Margin="0,0,15,0"/>
+                <Button Content="Главная (Список)" Command="{Binding NavigateHomeCommand}" Padding="10,4" Margin="0,0,10,0"/>
+                <Button Content="Добавить запись" Command="{Binding NavigateAddCommand}" Padding="10,4"/>
+            </StackPanel>
+        </Border>
+
+        <ContentControl Content="{Binding CurrentViewModel}"/>
+    </DockPanel>
+</Window>
